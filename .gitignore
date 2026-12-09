@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+chroma_db/
+data/trials.json
+.streamlit/secrets.toml
