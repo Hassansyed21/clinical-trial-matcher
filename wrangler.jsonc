@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clinical-trial-matcher",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "containers": [
+    {
+      "class_name": "TrialMatcherContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "TRIAL_MATCHER",
+        "class_name": "TrialMatcherContainer"
+      }
+    ]
+  },
+  "exports": {
+    "TrialMatcherContainer": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}
