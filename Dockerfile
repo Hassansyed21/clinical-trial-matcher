@@ -14,7 +14,7 @@ WORKDIR /app
 # selecting a CUDA-enabled wheel and downloading NVIDIA runtime libraries.
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir --upgrade pip \
-    && python -m pip install --no-cache-dir --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu torch==2.7.1+cpu \
+    && python -m pip install --no-cache-dir --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu torch==2.9.0+cpu \
     && python -m pip install --no-cache-dir -r requirements.txt
 
 COPY . .
