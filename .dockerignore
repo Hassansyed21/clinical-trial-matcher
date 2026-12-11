@@ -8,3 +8,6 @@ __pycache__
 !.env.example
 chroma_db
 data/trials.json
+.cache
+.huggingface
+*.log
